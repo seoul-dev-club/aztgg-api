@@ -75,8 +75,6 @@ public enum PredefinedCorporate {
     NAVER_WEBTOON("NAVER WEBTOON", PredefinedCompany.NAVER, "네이버 웹툰"),
     NAVER_FINANCIAL("NAVER FINANCIAL", PredefinedCompany.NAVER, "네이버 파이낸셜"),
     NAVER_IANDS("NAVER I&S", PredefinedCompany.NAVER, "네이버 아이앤애스"),
-    KREAM("KREAM", PredefinedCompany.NAVER, "크림"),
-    KREAM_PAY("KREAM Pay", PredefinedCompany.NAVER, "크림페이"),
 
     // 넥슨
     NEXON_KOREA("넥슨코리아", PredefinedCompany.NEXON, "넥슨코리아"),
@@ -116,6 +114,7 @@ public enum PredefinedCorporate {
     KRAFTON_LUDO("LudoRobotics", PredefinedCompany.KRAFTON, "Ludo Robotics"),
     KRAFTON_LOONSHOTGAMES("LoonshotGames", PredefinedCompany.KRAFTON, "Loonshot Games"),
     KRAFTON_9B("9BStudio", PredefinedCompany.KRAFTON, "9B Studio"),
+    KRAFTON_OLIVETREE("OliveTreeGames", PredefinedCompany.KRAFTON, "올리브트리게임즈"),
 
     // 두나무
     DUNAMU("DUNAMU", PredefinedCompany.DUNAMU, "두나무"),
@@ -125,16 +124,26 @@ public enum PredefinedCorporate {
 
     // 센드버드
     SENDBIRD("SENDBIRD", PredefinedCompany.SENDBIRD, "센드버드"),
+
+    // 크림 (네이버 소속)
+    KREAM("KREAM", PredefinedCompany.NAVER, "크림"),
+    KREAM_PAY("KREAM Pay", PredefinedCompany.NAVER, "크림페이"),
     ;
 
     private final String id; // 각 스크랩 시 공고의 대상 법인을 식별하는 값
     private final PredefinedCompany parent; // 모회사
     private final String korean;
 
+    /**
+     * 스크랩 소스마다 법인명 표기(대소문자, 앞뒤 공백)가 달라질 수 있어 정규화 후 비교한다.
+     */
     public static PredefinedCorporate fromId(String id) {
-        for (var value : values()) {
-            if (value.id.equals(id)) {
-                return value;
+        if (id != null) {
+            String normalized = id.trim();
+            for (var value : values()) {
+                if (value.id.equalsIgnoreCase(normalized)) {
+                    return value;
+                }
             }
         }
         AppLogger.warnLog("invalid predefined corp id, origin = " + id);
